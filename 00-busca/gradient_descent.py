@@ -14,8 +14,8 @@ def grad_L(x: np.ndarray, y: np.ndarray) -> np.ndarray:
 
 def basic_gradient_descent(start_str: str, target_str: str, eta: float = 0.1, max_iters: int = 500, tol: float = 1e-6):
     """
-    Minimizes L(x) using basic Gradient Descent.
-    Returns the history of continuous states x and transformation step vectors delta_x.
+    Minimiza L(x) usando o Descenso de Gradiente básico.
+    Retorna o histórico dos estados contínuos x e os vetores de transformação delta_x.
     """
     x = string_to_vector(start_str)
     y = string_to_vector(target_str)
@@ -24,21 +24,21 @@ def basic_gradient_descent(start_str: str, target_str: str, eta: float = 0.1, ma
     transformations = []
     
     for t in range(max_iters):
-        # Calculate gradient
+        # Calcula o gradiente
         g = grad_L(x, y)
-        
-        # Gradient update step
+
+        # Atualiza o estado pelo gradiente
         x_next = x - eta * g
-        
-        # Transformation vector (difference between consecutive steps)
+
+        # Vetor de transformação entre estados consecutivos
         delta_x = x_next - x
-        
+
         transformations.append(delta_x)
         history_x.append(x_next.copy())
-        
-        # Check convergence
+
+        # Verifica convergência
         if loss_L(x_next, y) < tol:
-            print(f"Converged in {t+1} iterations.")
+            print(f"Convergiu em {t+1} iterações.")
             break
             
         x = x_next
@@ -51,7 +51,8 @@ if __name__ == "__main__":
     target = "00000"
     
     """
-    Run the basic gradient descent algorithm with default parameters (eta=0.1, max_iters=50, tol=1e-4).
+    Executa o algoritmo básico de descenso de gradiente com os parâmetros padrão
+    (eta=0.1, max_iters=50, tol=1e-4).
     """
     history_x, transformations = basic_gradient_descent(start, target)
     
@@ -66,8 +67,8 @@ if __name__ == "__main__":
         print(f" Passo {step}: {delta}")
 
     """
-    Run the basic gradient descent algorithm with a different learning rate (eta=0.6). to prove that for
-    eta > 0.5 the algorithm for theese values will overshoot to negative values.
+    Executa o algoritmo básico de descenso de gradiente com uma taxa de aprendizado diferente (eta=0.6).
+    Isso demonstra que, para eta > 0.5, o algoritmo ultrapassa o objetivo e produz valores negativos.
     """
     history_x, transformations = basic_gradient_descent(start, target, eta=0.6)
     

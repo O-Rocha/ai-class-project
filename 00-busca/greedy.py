@@ -1,4 +1,3 @@
-
 def greedy_flip(start: str, target: str):
 
     """
@@ -22,14 +21,14 @@ def greedy_flip(start: str, target: str):
             j = i
             while j < len(start) and start[j] == '1':
                 j += 1
-            # Flip the range [i..j-1]
+            # Inverte o intervalo [i..j-1]
             new_state = list(current_state)
             for k in range(i, j):
                 new_state[k] = '0'
             current_state = ''.join(new_state)
             operations.append((f"Flip range [{i}..{j-1}]", current_state))
             cost += 1
-            i = j + 1  # Move i to the end of the flipped range
+            i = j + 1  # Move i para o final do intervalo invertido
             if current_state == target:
                 break
     

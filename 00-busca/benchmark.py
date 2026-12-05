@@ -76,7 +76,7 @@ def run_with_timeout(algorithm, start, target, timeout):
     return status, elapsed, cost, operation_count
 
 """
-File I/O functions written with the 'help' of coding agents, in a sense that the agent did all the work
+Funções de entrada e saída em arquivo criadas com a ajuda de agentes de programação.
 """
 def write_raw_results(rows):
     fieldnames = [
