@@ -11,8 +11,12 @@ def greedy_flip(start: str, target: str):
     current_state = start
     operations = []
     cost = 0
+    i = 0
     
-    for i in range(len(start)):
+    """
+    Aparentemente o python não permite alterar o valor de 'i' se um 'for' com 'range' for utilizado :)
+    """
+    while i < len(start):
         j = 0
         if current_state[i] == '1':
             j = i
