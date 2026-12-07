@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "metrics": {
+    "next_token": {
+      "model_mse": 2104.513963469022,
+      "model_mae": 2.754302798440247,
+      "persistence_mse": 1173.6034242781254,
+      "persistence_mae": 2.8693445851105874,
+      "test_examples": 20966,
+      "complete": true
+    },
+    "next_24_hours": {
+      "model_mse": 2271.5683863727213,
+      "model_mae": 6.033859494347141,
+      "persistence_mse": 4226.246860421408,
+      "persistence_mae": 7.762629219984283,
+      "test_examples": 20966,
+      "complete": true
+    }
+  }
+}

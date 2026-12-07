@@ -1,0 +1,35 @@
+{
+  "run_id": "20261207T160506Z_67e204",
+  "started_at_utc": "2026-12-07T16:05:06.088133+00:00",
+  "deadline_utc": "2026-12-07T17:05:06.088133+00:00",
+  "run_config": {
+    "epochs_target": 20,
+    "min_epochs": 5,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "d_model": 64,
+    "num_heads": 4,
+    "encoder_layers": 2,
+    "feedforward_dim": 128,
+    "dropout": 0.1,
+    "seed": 42,
+    "threads": 4,
+    "max_train_samples": 0,
+    "max_test_samples": 0,
+    "checkpoint_every_batches": 10,
+    "evaluation_reserve_seconds": 600.0,
+    "finalization_reserve_seconds": 120.0,
+    "calibration_safety_factor": 1.5
+  },
+  "status": "complete",
+  "runtime_estimate": {
+    "seconds_per_combined_epoch": 552.0721170287579,
+    "estimated_test_evaluation_seconds": 27.26598416295019,
+    "evaluation_reserve_seconds": 600.0,
+    "remaining_after_calibration_seconds": 3590.957599
+  },
+  "effective_epochs": 5,
+  "finished_at_utc": "2026-12-07T16:31:49.256527+00:00",
+  "elapsed_seconds_this_process": 1594.1157683430065,
+  "total_elapsed_seconds": 1603.168394
+}
