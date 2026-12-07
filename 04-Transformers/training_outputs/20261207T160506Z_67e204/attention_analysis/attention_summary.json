@@ -1,0 +1,202 @@
+{
+  "run_id": "20261207T160506Z_67e204",
+  "task_checkpoint": "next_token",
+  "layer_index_zero_based": 1,
+  "head_index_zero_based": 0,
+  "sample_count": 32,
+  "feature_count": 14,
+  "context_tokens": 24,
+  "selected_samples": [
+    {
+      "window_index_in_test": 0,
+      "window_start": "2014-08-05T20:00:00",
+      "window_end": "2014-08-06T19:00:00"
+    },
+    {
+      "window_index_in_test": 674,
+      "window_start": "2014-09-02T22:00:00",
+      "window_end": "2014-09-03T21:00:00"
+    },
+    {
+      "window_index_in_test": 1373,
+      "window_start": "2014-10-02T16:00:00",
+      "window_end": "2014-10-03T15:00:00"
+    },
+    {
+      "window_index_in_test": 2048,
+      "window_start": "2014-10-30T19:00:00",
+      "window_end": "2014-10-31T18:00:00"
+    },
+    {
+      "window_index_in_test": 2722,
+      "window_start": "2014-11-27T21:00:00",
+      "window_end": "2014-11-28T20:00:00"
+    },
+    {
+      "window_index_in_test": 3397,
+      "window_start": "2014-12-26T00:00:00",
+      "window_end": "2014-12-26T23:00:00"
+    },
+    {
+      "window_index_in_test": 4072,
+      "window_start": "2015-01-23T03:00:00",
+      "window_end": "2015-01-24T02:00:00"
+    },
+    {
+      "window_index_in_test": 4747,
+      "window_start": "2015-02-20T06:00:00",
+      "window_end": "2015-02-21T05:00:00"
+    },
+    {
+      "window_index_in_test": 5421,
+      "window_start": "2015-03-20T08:00:00",
+      "window_end": "2015-03-21T07:00:00"
+    },
+    {
+      "window_index_in_test": 6096,
+      "window_start": "2015-04-17T11:00:00",
+      "window_end": "2015-04-18T10:00:00"
+    },
+    {
+      "window_index_in_test": 6771,
+      "window_start": "2015-05-15T14:00:00",
+      "window_end": "2015-05-16T13:00:00"
+    },
+    {
+      "window_index_in_test": 7446,
+      "window_start": "2015-06-12T17:00:00",
+      "window_end": "2015-06-13T16:00:00"
+    },
+    {
+      "window_index_in_test": 8120,
+      "window_start": "2015-07-10T19:00:00",
+      "window_end": "2015-07-11T18:00:00"
+    },
+    {
+      "window_index_in_test": 8795,
+      "window_start": "2015-08-07T22:00:00",
+      "window_end": "2015-08-08T21:00:00"
+    },
+    {
+      "window_index_in_test": 9470,
+      "window_start": "2015-09-05T01:00:00",
+      "window_end": "2015-09-06T00:00:00"
+    },
+    {
+      "window_index_in_test": 10145,
+      "window_start": "2015-10-03T04:00:00",
+      "window_end": "2015-10-04T03:00:00"
+    },
+    {
+      "window_index_in_test": 10819,
+      "window_start": "2015-10-31T06:00:00",
+      "window_end": "2015-11-01T05:00:00"
+    },
+    {
+      "window_index_in_test": 11494,
+      "window_start": "2015-11-28T09:00:00",
+      "window_end": "2015-11-29T08:00:00"
+    },
+    {
+      "window_index_in_test": 12169,
+      "window_start": "2015-12-26T12:00:00",
+      "window_end": "2015-12-27T11:00:00"
+    },
+    {
+      "window_index_in_test": 12844,
+      "window_start": "2016-01-23T15:00:00",
+      "window_end": "2016-01-24T14:00:00"
+    },
+    {
+      "window_index_in_test": 13518,
+      "window_start": "2016-02-20T17:00:00",
+      "window_end": "2016-02-21T16:00:00"
+    },
+    {
+      "window_index_in_test": 14193,
+      "window_start": "2016-03-19T20:00:00",
+      "window_end": "2016-03-20T19:00:00"
+    },
+    {
+      "window_index_in_test": 14868,
+      "window_start": "2016-04-16T23:00:00",
+      "window_end": "2016-04-17T22:00:00"
+    },
+    {
+      "window_index_in_test": 15543,
+      "window_start": "2016-05-15T02:00:00",
+      "window_end": "2016-05-16T01:00:00"
+    },
+    {
+      "window_index_in_test": 16217,
+      "window_start": "2016-06-12T04:00:00",
+      "window_end": "2016-06-13T03:00:00"
+    },
+    {
+      "window_index_in_test": 16892,
+      "window_start": "2016-07-10T07:00:00",
+      "window_end": "2016-07-11T06:00:00"
+    },
+    {
+      "window_index_in_test": 17567,
+      "window_start": "2016-08-07T10:00:00",
+      "window_end": "2016-08-08T09:00:00"
+    },
+    {
+      "window_index_in_test": 18242,
+      "window_start": "2016-09-04T13:00:00",
+      "window_end": "2016-09-05T12:00:00"
+    },
+    {
+      "window_index_in_test": 18916,
+      "window_start": "2016-10-02T15:00:00",
+      "window_end": "2016-10-03T14:00:00"
+    },
+    {
+      "window_index_in_test": 19615,
+      "window_start": "2016-11-03T19:00:00",
+      "window_end": "2016-11-04T18:00:00"
+    },
+    {
+      "window_index_in_test": 20290,
+      "window_start": "2016-12-01T22:00:00",
+      "window_end": "2016-12-02T21:00:00"
+    },
+    {
+      "window_index_in_test": 20965,
+      "window_start": "2016-12-30T01:00:00",
+      "window_end": "2016-12-31T00:00:00"
+    }
+  ],
+  "mean_attention_row_sum_min": 0.9999999403953552,
+  "mean_attention_row_sum_max": 1.0000001192092896,
+  "mean_key_attention_by_relative_position": {
+    "-23h": 0.023126661777496338,
+    "-22h": 0.059976618736982346,
+    "-21h": 0.09836187213659286,
+    "-20h": 0.10094693303108215,
+    "-19h": 0.08249188214540482,
+    "-18h": 0.07030878216028214,
+    "-17h": 0.05666455626487732,
+    "-16h": 0.05109195038676262,
+    "-15h": 0.04868040606379509,
+    "-14h": 0.05327148735523224,
+    "-13h": 0.04403580725193024,
+    "-12h": 0.0374222993850708,
+    "-11h": 0.027149520814418793,
+    "-10h": 0.02241404540836811,
+    "-9h": 0.017890525981783867,
+    "-8h": 0.020052233710885048,
+    "-7h": 0.02343185991048813,
+    "-6h": 0.022523557767271996,
+    "-5h": 0.02090643160045147,
+    "-4h": 0.022943273186683655,
+    "-3h": 0.021339016035199165,
+    "-2h": 0.02224850095808506,
+    "-1h": 0.01976751908659935,
+    "+0h": 0.03295426443219185
+  },
+  "most_attended_key_position": "-20h",
+  "mean_attention_on_main_diagonal": 0.03944557160139084,
+  "interpretation_scope": "Atencao descreve pesos do mecanismo, nao causalidade."
+}
