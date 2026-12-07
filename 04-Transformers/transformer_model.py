@@ -25,12 +25,12 @@ class TransformerEncoderBlock(nn.Module):
         self.feedforward_dropout = nn.Dropout(dropout)
         self.feedforward_norm = nn.LayerNorm(d_model)
 
-    def forward(self, tokens):
+    def forward(self, tokens, return_attention=True):
         attention_output, attention_weights = self.self_attention(
             tokens,
             tokens,
             tokens,
-            need_weights=True,
+            need_weights=return_attention,
             average_attn_weights=False,
         )
         tokens = self.attention_norm(tokens + self.attention_dropout(attention_output))
@@ -67,37 +67,52 @@ class TimeSeriesTransformer(nn.Module):
             for _ in range(num_encoder_layers)
         ])
         self.next_token_head = nn.Linear(d_model, input_features)
-        self.forecast_head = nn.Linear(d_model, forecast_tokens * input_features)
+        self.forecast_tokens = forecast_tokens
 
-    def forward(self, inputs):
-        """Retorna previsões e os pesos de atenção de cada bloco.
+    def forward(self, inputs, return_attention=True, forecast_steps=None):
+        """Prevê tokens futuros autoregressivamente e retorna pesos de atenção.
 
         Args:
             inputs: Tensor float com formato [batch, tokens, variáveis].
+            return_attention: Se verdadeiro, inclui os pesos das cabeças de atenção.
+            forecast_steps: Quantidade de tokens futuros a prever. Por padrão,
+                usa `forecast_tokens` configurado no modelo.
 
         Returns:
             Dicionário com `next_token` [batch, 1, variáveis],
-            `forecast` [batch, forecast_tokens, variáveis] e `attention`
-            (lista de tensores [batch, cabeças, tokens, tokens]).
+            `forecast` [batch, passos, variáveis] e `attention` do primeiro
+            passo (lista de tensores [batch, cabeças, tokens, tokens]).
         """
-        
-        encoded = self.input_projection(inputs) + self.position_embedding
+        if forecast_steps is None:
+            forecast_steps = self.forecast_tokens
+        if forecast_steps < 1:
+            raise ValueError("A quantidade de passos futuros deve ser positiva.")
+
+        rolling_context = inputs
         attention_weights = []
+        predictions = []
 
-        for layer in self.encoder_layers:
-            encoded, weights = layer(encoded)
-            attention_weights.append(weights)
+        for step in range(forecast_steps):
+            encoded = self.input_projection(rolling_context) + self.position_embedding
 
-        context_summary = encoded[:, -1, :]
-        next_token = self.next_token_head(context_summary).unsqueeze(1)
-        forecast = self.forecast_head(context_summary).view(
-            inputs.shape[0],
-            self.forecast_tokens,
-            self.input_features,
-        )
+            step_attention = []
+            for layer in self.encoder_layers:
+                encoded, weights = layer(encoded, return_attention=return_attention)
+                if return_attention:
+                    step_attention.append(weights)
+
+            if step == 0:
+                attention_weights = step_attention
+
+            context_summary = encoded[:, -1, :]
+            next_prediction = self.next_token_head(context_summary).unsqueeze(1)
+            predictions.append(next_prediction)
+            rolling_context = torch.cat((rolling_context[:, 1:, :], next_prediction), dim=1)
+
+        forecast = torch.cat(predictions, dim=1)
 
         return {
-            "next_token": next_token,
+            "next_token": forecast[:, :1, :],
             "forecast": forecast,
             "attention": attention_weights,
         }
